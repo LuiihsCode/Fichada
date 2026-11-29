@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- PWA: instalar a ficha no celular/PC e abrir offline -->
   <link rel="manifest" href="manifest.webmanifest" />
   <meta name="theme-color" content="#121110" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -13,15 +12,12 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <title>LOST PARADISE // Ficha do Sobrevivente</title>
 
-  <!-- Fontes oficiais do sistema Lost Paradise -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <style>
-    /* ==========================================================================
-       1. DESIGN SYSTEM & VARIÁVEIS DE TEMA (IDÊNTICO À TELA DO MESTRE)
-       ========================================================================== */
+
     *, *::before, *::after {
       box-sizing: border-box;
       border-radius: 0 !important;
@@ -82,12 +78,9 @@
     }
 
     body {
-      padding-bottom: 126px; /* Espaço para o .dice-dock inferior fixo */
+      padding-bottom: 126px;
     }
 
-    /* ==========================================================================
-       2. BARRA SUPERIOR FIXA (.toolbar) & BARRA DE AVISO INLINE (.notice-bar)
-       ========================================================================== */
     .toolbar {
       position: sticky;
       top: 0;
@@ -201,7 +194,6 @@
       font-size: 10px;
     }
 
-    /* Barra de aviso inline (confirmação de limpeza e notificações sem alert/confirm) */
     .notice-bar {
       display: none;
       background-color: var(--bg-surface);
@@ -235,9 +227,6 @@
       gap: 6px;
     }
 
-    /* ==========================================================================
-       3. CONTAINER PRINCIPAL & ESTRUTURA DE PAINÉIS (.panel-frame / .sec-bar)
-       ========================================================================== */
     .sheet-container {
       max-width: 1120px;
       margin: 16px auto;
@@ -296,9 +285,6 @@
       padding: 12px;
     }
 
-    /* ==========================================================================
-       4. CAMPOS DE ENTRADA, LABELS, CHECKBOXES E BADGES
-       ========================================================================== */
     .field-group {
       display: flex;
       flex-direction: column;
@@ -360,7 +346,6 @@
       -moz-appearance: textfield;
     }
 
-    /* Checkbox quadrado brutalista (.check-box) */
     .check-box {
       appearance: none;
       -webkit-appearance: none;
@@ -448,9 +433,6 @@
       color: var(--accent-critical-ink);
     }
 
-    /* ==========================================================================
-       5. GRADES ESPECÍFICAS DAS SEÇÕES
-       ========================================================================== */
     .grid-id-top {
       display: grid;
       grid-template-columns: 2fr 1.5fr 1.5fr 1.5fr 84px;
@@ -464,7 +446,6 @@
       gap: 10px;
     }
 
-    /* Atributos */
     .grid-attrs {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -507,7 +488,6 @@
       border-color: var(--accent-primary);
     }
 
-    /* Recursos, Rotina e Defesas (3 colunas) */
     .grid-vitals {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -577,7 +557,6 @@
       margin-top: 5px;
     }
 
-    /* Perícias (Grade Única Sem Categorias ou Nomes de Atributo) */
     .skills-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -659,7 +638,6 @@
       color: var(--accent-primary-ink);
     }
 
-    /* Privilégio e Alteração (Dissonante) */
     .grid-two-col {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -676,7 +654,6 @@
       border-bottom-color: var(--accent-primary);
     }
 
-    /* Tabelas Dinâmicas: Poderes, Armas e Vínculos */
     .dynamic-list {
       display: flex;
       flex-direction: column;
@@ -741,9 +718,6 @@
       margin-bottom: 10px;
     }
 
-    /* ==========================================================================
-       6. DOCK INFERIOR FIXO DE ROLAGEM DE DADOS (.dice-dock)
-       ========================================================================== */
     .dice-dock {
       position: fixed;
       bottom: 0;
@@ -825,21 +799,18 @@
       color: var(--text-muted);
     }
 
-    /* 6 = Sucesso Limpo */
     .die-chip.is-limpo {
       background-color: var(--accent-olive);
       border-color: var(--accent-olive);
       color: var(--accent-olive-ink);
     }
 
-    /* 5 ou par de 3 / par de 4 = Sucesso com Esforço */
     .die-chip.is-esforco {
       background-color: var(--accent-primary);
       border-color: var(--accent-primary);
       color: var(--accent-primary-ink);
     }
 
-    /* 1 = Falha / Risco */
     .die-chip.is-one {
       background-color: var(--accent-critical-tint);
       border-color: var(--accent-critical);
@@ -876,9 +847,6 @@
       letter-spacing: 0.06em;
     }
 
-    /* ==========================================================================
-       7. MODAL DE REGRAS RÁPIDAS
-       ========================================================================== */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -935,9 +903,6 @@
       margin-bottom: 4px;
     }
 
-    /* ==========================================================================
-       7B. COR DA FICHA E DADOS CUSTOMIZADOS
-       ========================================================================== */
     .color-swatches {
       display: flex;
       flex-wrap: wrap;
@@ -1053,9 +1018,6 @@
       min-height: 30px;
     }
 
-    /* ==========================================================================
-       8. RESPONSIVIDADE MOBILE / TABLET
-       ========================================================================== */
     @media (max-width: 960px) {
       .grid-id-top {
         grid-template-columns: 1fr 1fr;
@@ -1103,9 +1065,6 @@
       }
     }
 
-    /* ==========================================================================
-       9. IMPRESSÃO / EXPORTAÇÃO PDF EM FOLHA A4
-       ========================================================================== */
     @media print {
       @page {
         size: A4 portrait;
@@ -1203,9 +1162,6 @@
 </head>
 <body>
 
-  <!-- ==========================================================================
-       BARRA SUPERIOR FIXA (.toolbar)
-       ========================================================================== -->
   <header class="toolbar">
     <div class="toolbar-brand">
       <div class="toolbar-title">LOST PARADISE // FICHA DO SOBREVIVENTE</div>
@@ -1225,20 +1181,13 @@
     </div>
   </header>
 
-  <!-- ==========================================================================
-       BARRA DE AVISO / CONFIRMAÇÃO INLINE (.notice-bar)
-       ========================================================================== -->
   <div id="notice-bar" class="notice-bar" role="status" aria-live="polite">
     <span id="notice-text" class="notice-text"></span>
     <div id="notice-actions" class="notice-actions"></div>
   </div>
 
-  <!-- ==========================================================================
-       CORPO PRINCIPAL DA FICHA DO SOBREVIVENTE
-       ========================================================================== -->
   <main class="sheet-container">
 
-    <!-- 1. IDENTIFICAÇÃO -->
     <section class="panel-frame">
       <div class="sec-bar">
         <h2 class="sec-title">IDENTIFICAÇÃO</h2>
@@ -1286,7 +1235,6 @@
       </div>
     </section>
 
-    <!-- 2. ATRIBUTOS -->
     <section class="panel-frame">
       <div class="sec-bar">
         <h2 class="sec-title">ATRIBUTOS</h2>
@@ -1323,15 +1271,14 @@
       </div>
     </section>
 
-    <!-- 3. RECURSOS, ROTINA E DEFESAS -->
     <div class="grid-vitals">
-      <!-- 3A. RECURSOS -->
+
       <section class="panel-frame">
         <div class="sec-bar">
           <h2 class="sec-title">RECURSOS</h2>
         </div>
         <div class="panel-body">
-          <!-- Integridade -->
+
           <div class="sub-box">
             <div class="sub-box-head">
               <span class="field-label">Integridade</span>
@@ -1347,7 +1294,6 @@
             <div class="helper-note">Ferido abaixo da metade · Morrendo em 0</div>
           </div>
 
-          <!-- Pulso -->
           <div class="sub-box">
             <div class="sub-box-head">
               <span class="field-label">Pulso</span>
@@ -1363,7 +1309,6 @@
             <div class="helper-note">Colapso em 0</div>
           </div>
 
-          <!-- Reação da Rodada & RD -->
           <div class="sub-box" style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
             <label class="check-label">
               <input type="checkbox" class="check-box is-olive" data-path="recursos.reacaoDisponivel" />
@@ -1377,13 +1322,12 @@
         </div>
       </section>
 
-      <!-- 3B. ROTINA -->
       <section class="panel-frame">
         <div class="sec-bar">
           <h2 class="sec-title">ROTINA</h2>
         </div>
         <div class="panel-body">
-          <!-- Âncoras de hoje -->
+
           <div class="sub-box">
             <div class="sub-box-head">
               <span class="field-label">Âncoras de hoje</span>
@@ -1404,7 +1348,6 @@
             </div>
           </div>
 
-          <!-- Estado -->
           <div class="sub-box">
             <div class="sub-box-head">
               <span class="field-label">Estado</span>
@@ -1425,7 +1368,6 @@
             </div>
           </div>
 
-          <!-- Marcadores de Desgaste -->
           <div class="sub-box">
             <div class="sub-box-head">
               <span class="field-label">Marcadores de Desgaste</span>
@@ -1441,13 +1383,12 @@
         </div>
       </section>
 
-      <!-- 3C. DEFESAS -->
       <section class="panel-frame">
         <div class="sec-bar">
           <h2 class="sec-title">DEFESAS</h2>
         </div>
         <div class="panel-body">
-          <!-- Esquiva -->
+
           <div class="sub-box">
             <div class="sub-box-head">
               <div>
@@ -1469,7 +1410,6 @@
             </div>
           </div>
 
-          <!-- Bloqueio -->
           <div class="sub-box">
             <div class="sub-box-head">
               <div>
@@ -1494,7 +1434,6 @@
       </section>
     </div>
 
-    <!-- 4. PERÍCIAS (GRADE ÚNICA SEM DIVISÕES DE CATEGORIA E SEM NOMES DE ATRIBUTO) -->
     <section class="panel-frame">
       <div class="sec-bar">
         <h2 class="sec-title">PERÍCIAS</h2>
@@ -1505,7 +1444,6 @@
       </div>
     </section>
 
-    <!-- 5. PRIVILÉGIO DO ANTECEDENTE & ALTERAÇÃO (SÓ DISSONANTE) -->
     <div class="grid-two-col">
       <section class="panel-frame" style="display: flex; flex-direction: column;">
         <div class="sec-bar">
@@ -1538,7 +1476,6 @@
       </section>
     </div>
 
-    <!-- 6. PODERES DE CLASSE E PODERES GERAIS -->
     <section class="panel-frame">
       <div class="sec-bar">
         <h2 class="sec-title">PODERES DE CLASSE E PODERES GERAIS</h2>
@@ -1549,14 +1486,13 @@
       </div>
     </section>
 
-    <!-- 7. PROFICIÊNCIAS, ARMAS, PROTEÇÃO E EQUIPAMENTO -->
     <section class="panel-frame">
       <div class="sec-bar">
         <h2 class="sec-title">COMBATE, PROTEÇÃO E SUPRIMENTOS</h2>
         <button type="button" class="btn btn-sm no-print" onclick="addWeaponRow()">+ ADICIONAR ARMA</button>
       </div>
       <div class="panel-body">
-        <!-- Proficiências -->
+
         <div class="field-label" style="margin-bottom: 5px;">Proficiências</div>
         <div class="prof-grid">
           <label class="check-label">
@@ -1577,11 +1513,9 @@
           </label>
         </div>
 
-        <!-- Armas -->
         <div class="field-label" style="margin-bottom: 5px;">Armas</div>
         <div id="weapons-list" class="dynamic-list"></div>
 
-        <!-- Proteção -->
         <div class="prot-grid">
           <div class="field-group">
             <label class="field-label" for="prot-tipo">Proteção (Tipo)</label>
@@ -1602,7 +1536,6 @@
           </div>
         </div>
 
-        <!-- Equipamento e Suprimentos -->
         <div class="field-label" style="margin-bottom: 5px;">Equipamento e Suprimentos</div>
         <div class="supplies-grid">
           <div class="sub-box" style="margin: 0;">
@@ -1649,7 +1582,6 @@
       </div>
     </section>
 
-    <!-- 8. VÍNCULOS E ANOTAÇÕES -->
     <section class="panel-frame">
       <div class="sec-bar">
         <h2 class="sec-title">VÍNCULOS E ANOTAÇÕES</h2>
@@ -1667,9 +1599,6 @@
 
   </main>
 
-  <!-- ==========================================================================
-       DOCK INFERIOR FIXO DE ROLAGEM DE DADOS (.dice-dock)
-       ========================================================================== -->
   <footer class="dice-dock no-print">
     <div class="dock-controls">
       <div class="pool-presets" id="pool-presets">
@@ -1700,9 +1629,6 @@
     </div>
   </footer>
 
-  <!-- ==========================================================================
-       MODAL DE REGRAS RÁPIDAS (CONSULTA DO SISTEMA LOST PARADISE)
-       ========================================================================== -->
   <div id="rules-modal" class="modal-backdrop no-print" onclick="if(event.target === this) closeRulesModal()">
     <div class="modal-box">
       <div class="sec-bar">
@@ -1754,9 +1680,6 @@
     </div>
   </div>
 
-  <!-- ==========================================================================
-       MODAL: COR DA FICHA
-       ========================================================================== -->
   <div id="color-modal" class="modal-backdrop no-print" onclick="if(event.target === this) closeColorModal()">
     <div class="modal-box" style="max-width: 420px;">
       <div class="sec-bar">
@@ -1774,9 +1697,6 @@
     </div>
   </div>
 
-  <!-- ==========================================================================
-       MODAL: DADOS CUSTOMIZADOS (3D)
-       ========================================================================== -->
   <div id="dice-modal" class="modal-backdrop no-print" onclick="if(event.target === this) closeDiceModal()">
     <div class="modal-box" style="max-width: 760px;">
       <div class="sec-bar">
@@ -1815,13 +1735,9 @@
     </div>
   </div>
 
-  <!-- ==========================================================================
-       SCRIPT DA APLICAÇÃO: ESTADO, AUTO-SAVE, DADOS E JSON TELA DO MESTRE
-       ========================================================================== -->
   <script>
     const STORAGE_KEY = 'ficha_sobrevivente_lost_paradise_v1';
 
-    // Lista das 20 perícias na ordem exata solicitada (sem categorias e sem atributos visíveis)
     const SKILLS_CONFIG = [
       { key: 'luta', label: 'Luta', attr: 'forca' },
       { key: 'atletismo', label: 'Atletismo', attr: 'forca' },
@@ -1845,7 +1761,6 @@
       { key: 'percepcao', label: 'Percepção', attr: 'mente' }
     ];
 
-    // Estado padrão 100% compatível com parseImportedSurvivor() da Tela do Mestre
     function getDefaultState() {
       return {
         theme: 'terminal',
@@ -1960,9 +1875,6 @@
     let saveTimer = null;
     let noticeTimer = null;
 
-    // ==========================================================================
-    // UTILITÁRIOS DE ESTADO, MESCLAGEM E AUTO-SAVE
-    // ==========================================================================
     function deepMerge(target, source) {
       if (!source || typeof source !== 'object') return target;
       const out = Array.isArray(target) ? [...target] : { ...target };
@@ -2026,12 +1938,10 @@
       }
     }
 
-    // Normaliza tanto o JSON padrão quanto o formato legado (fields/checks/radios)
     function normalizeImportedData(raw) {
       const base = getDefaultState();
       if (!raw || typeof raw !== 'object') return base;
 
-      // Suporte ao formato antigo { fields, checks, radios }
       if (raw.fields || raw.checks || raw.radios) {
         const f = raw.fields || {};
         const c = raw.checks || {};
@@ -2077,11 +1987,9 @@
         return base;
       }
 
-      // Formato oficial compatível com parseImportedSurvivor() da Tela do Mestre
       const merged = deepMerge(base, raw);
       merged.accent = parseHex(merged.accent) ? String(merged.accent).toUpperCase() : '';
 
-      // Migração suave caso o arquivo venha com chaves alternativas
       if (raw.alteracaoDissonante && !raw.alteracao) {
         merged.alteracao = deepMerge(base.alteracao, raw.alteracaoDissonante);
       }
@@ -2100,7 +2008,6 @@
       return merged;
     }
 
-    // Gera exatamente o objeto JSON esperado por parseImportedSurvivor() da Tela do Mestre
     function buildExportPayload() {
       return {
         theme: state.theme === 'papel' ? 'papel' : 'terminal',
@@ -2216,9 +2123,6 @@
       };
     }
 
-    // ==========================================================================
-    // RENDERIZAÇÃO DE PERÍCIAS (GRADE ÚNICA) E LISTAS DINÂMICAS
-    // ==========================================================================
     function getSkillPool(skillKey, attrKey) {
       const attrVal = Math.max(0, parseInt(state.atributos[attrKey], 10) || 0);
       const trainedBonus = state.pericias[skillKey] ? 2 : 0;
@@ -2228,36 +2132,55 @@
     function renderSkills() {
       const grid = document.getElementById('skills-grid');
       if (!grid) return;
-      grid.innerHTML = '';
+
+      if (!grid.children.length) {
+        SKILLS_CONFIG.forEach((skill) => {
+          const isTrained = Boolean(state.pericias[skill.key]);
+          const item = document.createElement('div');
+          item.className = 'skill-item';
+          item.setAttribute('data-skill', skill.key);
+
+          if (skill.isProfession) {
+            item.innerHTML = `
+              <div class="skill-left">
+                <input type="checkbox" class="check-box" data-path="pericias.${skill.key}" ${isTrained ? 'checked' : ''} aria-label="Profissão treinada" />
+                <span class="skill-name">Profissão:</span>
+                <input type="text" class="skill-prof-input" data-path="pericias.profissaoNome" value="${escapeHtml(state.pericias.profissaoNome || '')}" placeholder="Qual..." />
+              </div>
+              <button type="button" class="skill-roll-btn no-print" onclick="rollSkill('${skill.key}', 'Profissão', '${skill.attr}')"></button>
+            `;
+          } else {
+            item.innerHTML = `
+              <label class="skill-left" style="cursor: pointer;">
+                <input type="checkbox" class="check-box" data-path="pericias.${skill.key}" ${isTrained ? 'checked' : ''} />
+                <span class="skill-name">${skill.label}</span>
+              </label>
+              <button type="button" class="skill-roll-btn no-print" onclick="rollSkill('${skill.key}', '${skill.label}', '${skill.attr}')"></button>
+            `;
+          }
+          grid.appendChild(item);
+        });
+      }
 
       SKILLS_CONFIG.forEach((skill) => {
+        const item = grid.querySelector(`[data-skill="${skill.key}"]`);
+        if (!item) return;
         const isTrained = Boolean(state.pericias[skill.key]);
-        const pool = getSkillPool(skill.key, skill.attr);
-        const item = document.createElement('div');
-        item.className = 'skill-item' + (isTrained ? ' is-trained' : '');
+        item.classList.toggle('is-trained', isTrained);
 
-        if (skill.isProfession) {
-          item.innerHTML = `
-            <div class="skill-left">
-              <input type="checkbox" class="check-box" data-path="pericias.${skill.key}" ${isTrained ? 'checked' : ''} aria-label="Profissão treinada" />
-              <span class="skill-name">Profissão:</span>
-              <input type="text" class="skill-prof-input" data-path="pericias.profissaoNome" value="${escapeHtml(state.pericias.profissaoNome || '')}" placeholder="Qual..." />
-              ${isTrained ? '<span class="skill-rank">[2]</span>' : ''}
-            </div>
-            <button type="button" class="skill-roll-btn no-print" onclick="rollSkill('${skill.key}', 'Profissão', '${skill.attr}')">${pool}d6</button>
-          `;
-        } else {
-          item.innerHTML = `
-            <label class="skill-left" style="cursor: pointer;">
-              <input type="checkbox" class="check-box" data-path="pericias.${skill.key}" ${isTrained ? 'checked' : ''} />
-              <span class="skill-name">${skill.label}</span>
-              ${isTrained ? '<span class="skill-rank">[2]</span>' : ''}
-            </label>
-            <button type="button" class="skill-roll-btn no-print" onclick="rollSkill('${skill.key}', '${skill.label}', '${skill.attr}')">${pool}d6</button>
-          `;
+        const left = item.querySelector('.skill-left');
+        let rank = left.querySelector('.skill-rank');
+        if (isTrained && !rank) {
+          rank = document.createElement('span');
+          rank.className = 'skill-rank';
+          rank.textContent = '[2]';
+          left.appendChild(rank);
+        } else if (!isTrained && rank) {
+          rank.remove();
         }
 
-        grid.appendChild(item);
+        const btn = item.querySelector('.skill-roll-btn');
+        if (btn) btn.textContent = `${getSkillPool(skill.key, skill.attr)}d6`;
       });
     }
 
@@ -2393,9 +2316,6 @@
       saveToStorage();
     }
 
-    // ==========================================================================
-    // SINCRONIZAÇÃO DE CAMPOS, CÁLCULOS AUTOMÁTICOS E BADGES
-    // ==========================================================================
     function syncDomFromState() {
       document.querySelectorAll('[data-path]').forEach((el) => {
         const path = el.getAttribute('data-path');
@@ -2415,15 +2335,13 @@
     }
 
     function recalculateMechanics() {
-      // 1. Atualiza rótulos de rolagem nos botões de Atributo
+
       ['forca', 'cognicao', 'agilidade', 'vigor', 'mente'].forEach((attr) => {
         const v = Math.max(0, parseInt(state.atributos[attr], 10) || 0);
         const btn = document.getElementById(`btn-roll-${attr}`);
         if (btn) btn.textContent = `ROLAR ${v}d6`;
       });
 
-      // 2. Defesas automáticas:
-      // Esquiva = Agilidade + (Reflexos ? 2 : 0), passiva = Math.floor(dados / 2)
       const agi = Math.max(0, parseInt(state.atributos.agilidade, 10) || 0);
       const calcEsquivaDados = agi + (state.pericias.reflexos ? 2 : 0);
       const calcEsquivaPassiva = Math.floor(calcEsquivaDados / 2);
@@ -2440,7 +2358,6 @@
         document.getElementById('resync-esquiva-btn').style.display = 'inline-flex';
       }
 
-      // Bloqueio = Vigor + (Fortitude ? 2 : 0), passiva = Math.floor(dados / 2)
       const vig = Math.max(0, parseInt(state.atributos.vigor, 10) || 0);
       const calcBloqueioDados = vig + (state.pericias.fortitude ? 2 : 0);
       const calcBloqueioPassiva = Math.floor(calcBloqueioDados / 2);
@@ -2457,7 +2374,6 @@
         document.getElementById('resync-bloqueio-btn').style.display = 'inline-flex';
       }
 
-      // 3. Badge de Integridade: SAUDÁVEL / FERIDO / MORRENDO
       const intAtual = parseInt(state.recursos.integridadeAtual, 10) || 0;
       const intMax = parseInt(state.recursos.integridadeMax, 10) || 0;
       const badgeInt = document.getElementById('badge-integridade');
@@ -2475,7 +2391,6 @@
         }
       }
 
-      // 4. Badge de Pulso: ATIVO / COLAPSO
       const pulsoAtual = parseInt(state.recursos.pulsoAtual, 10) || 0;
       const badgePulso = document.getElementById('badge-pulso');
       if (badgePulso) {
@@ -2489,7 +2404,6 @@
         }
       }
 
-      // 5. Badge de Desgaste: 0/3, 1/3, 2/3, ESGOTADO
       const dArr = state.rotina.desgaste || [false, false, false];
       const dCount = (dArr[0] ? 1 : 0) + (dArr[1] ? 1 : 0) + (dArr[2] ? 1 : 0);
       const badgeDesg = document.getElementById('badge-desgaste');
@@ -2506,7 +2420,6 @@
         }
       }
 
-      // 6. Destaque na caixa de Alteração quando Classe incluir "Dissonante"
       const classeVal = (state.identificacao.classe || '').toLowerCase();
       const isDissonante = classeVal.includes('dissonante');
       const panelDiss = document.getElementById('panel-dissonante');
@@ -2516,8 +2429,19 @@
         badgeDiss.style.display = isDissonante ? 'inline-block' : 'none';
       }
 
-      // 7. Re-renderiza perícias para atualizar paradas Xd6 e destaque de treinadas
       renderSkills();
+    }
+
+    function inferDefenseOverrides() {
+      const agi = Math.max(0, parseInt(state.atributos.agilidade, 10) || 0);
+      const vig = Math.max(0, parseInt(state.atributos.vigor, 10) || 0);
+      const expEsq = agi + (state.pericias.reflexos ? 2 : 0);
+      const expBloq = vig + (state.pericias.fortitude ? 2 : 0);
+      const num = (v) => parseInt(v, 10) || 0;
+      defenseManualOverride.esquiva =
+        num(state.defesas.esquivaDados) !== expEsq || num(state.defesas.esquivaPassiva) !== Math.floor(expEsq / 2);
+      defenseManualOverride.bloqueio =
+        num(state.defesas.bloqueioDados) !== expBloq || num(state.defesas.bloqueioPassiva) !== Math.floor(expBloq / 2);
     }
 
     function markDefenseManual(type) {
@@ -2551,14 +2475,15 @@
       saveToStorage();
     }
 
-    // Delegação global para inputs e checkboxes com data-path
     document.addEventListener('input', (e) => {
       const path = e.target.getAttribute('data-path');
       if (!path) return;
+
+      if (e.target.type === 'checkbox') return;
       if (e.target.type === 'number') {
         const num = e.target.value === '' ? 0 : parseInt(e.target.value, 10);
         setByPath(state, path, isNaN(num) ? 0 : num);
-      } else if (e.target.type !== 'checkbox') {
+      } else {
         setByPath(state, path, e.target.value);
       }
       recalculateMechanics();
@@ -2575,9 +2500,6 @@
       }
     });
 
-    // ==========================================================================
-    // DOCK DE ROLAGEM DE DADOS (MECÂNICA OFICIAL LOST PARADISE)
-    // ==========================================================================
     function selectPool(pool) {
       currentPool = Math.max(1, Math.min(20, parseInt(pool, 10) || 1));
       currentRollLabel = `PARADA MANUAL (${currentPool}d6)`;
@@ -2617,7 +2539,6 @@
       }
       updatePoolButtons();
 
-      // Gera os dados d6
       const dice = [];
       for (let i = 0; i < pool; i++) {
         dice.push({
@@ -2626,12 +2547,6 @@
         });
       }
 
-      // Classifica sucessos:
-      // 6 => Limpo (.is-limpo)
-      // 5 => Esforço (.is-esforco)
-      // Par de 4 => Esforço (.is-esforco)
-      // Par de 3 => Esforço (.is-esforco)
-      // 1 => Falha / Risco (.is-one)
       let limpoCount = 0;
       let esforcoCount = 0;
       const foursIdx = [];
@@ -2653,14 +2568,12 @@
         }
       });
 
-      // Pares de 4
       for (let i = 0; i + 1 < foursIdx.length; i += 2) {
         dice[foursIdx[i]].tag = 'esforco';
         dice[foursIdx[i + 1]].tag = 'esforco';
         esforcoCount++;
       }
 
-      // Pares de 3
       for (let i = 0; i + 1 < threesIdx.length; i += 2) {
         dice[threesIdx[i]].tag = 'esforco';
         dice[threesIdx[i + 1]].tag = 'esforco';
@@ -2669,7 +2582,6 @@
 
       const totalSuccesses = limpoCount + esforcoCount;
 
-      // Renderiza chips quadrados no dock
       const chipsRow = document.getElementById('dice-chips-row');
       chipsRow.innerHTML = dice
         .map((d) => {
@@ -2681,7 +2593,6 @@
         })
         .join('');
 
-      // Renderiza leitura de sucessos e badges CRIT 2 / CRIT 3
       let critHtml = '';
       if (limpoCount >= 3) {
         critHtml = '<span class="crit-badge">CRIT 3</span>';
@@ -2696,9 +2607,6 @@
       `;
     }
 
-    // ==========================================================================
-    // TEMA, AVISOS INLINE (.notice-bar), MODAL REGRAS, JSON E LIMPEZA
-    // ==========================================================================
     function applyTheme(theme) {
       const validTheme = theme === 'papel' ? 'papel' : 'terminal';
       state.theme = validTheme;
@@ -2808,11 +2716,7 @@
           state = normalizeImportedData(parsed);
           if (!parsed || !parsed.accent) state.accent = prevAccent;
 
-          // Verifica se as defesas importadas diferem do cálculo automático
-          const expectedEsq = (parseInt(state.atributos.agilidade, 10) || 0) + (state.pericias.reflexos ? 2 : 0);
-          const expectedBloq = (parseInt(state.atributos.vigor, 10) || 0) + (state.pericias.fortitude ? 2 : 0);
-          defenseManualOverride.esquiva = state.defesas.esquivaDados !== expectedEsq;
-          defenseManualOverride.bloqueio = state.defesas.bloqueioDados !== expectedBloq;
+          inferDefenseOverrides();
 
           applyTheme(state.theme);
           applyAccent(state.accent);
@@ -2849,9 +2753,6 @@
       }
     });
 
-    // ==========================================================================
-    // COR DA FICHA (cor de destaque personalizada, salva junto com o estado)
-    // ==========================================================================
     const ACCENT_PRESETS = [
       { nome: 'Vermelho', hex: '#B5402A' },
       { nome: 'Verde', hex: '#6E8B5B' },
@@ -2924,9 +2825,6 @@
       document.getElementById('color-modal').classList.remove('is-open');
     }
 
-    // ==========================================================================
-    // DADOS CUSTOMIZADOS (d4, d6, d12, d20) EM 3D COM CSS, SEM BIBLIOTECA EXTERNA
-    // ==========================================================================
     const PHI = (1 + Math.sqrt(5)) / 2;
     const DIE_RADIUS = { 4: 58, 6: 52, 12: 50, 20: 56 };
     const DIE_LIGHT = (() => {
@@ -2948,7 +2846,6 @@
       return [a[0] / l, a[1] / l, a[2] / l];
     }
 
-    // Matrizes 3x3 em ordem de linha
     function mat3mul(a, b) {
       const o = new Array(9);
       for (let r = 0; r < 3; r++) {
@@ -2990,7 +2887,6 @@
       return v;
     }
 
-    // Descobre as faces do poliedro a partir dos vértices e prepara cada face em 2D
     function buildDieShape(sides) {
       if (dieShapeCache[sides]) return dieShapeCache[sides];
       const R = DIE_RADIUS[sides];
@@ -3055,7 +2951,6 @@
         f.inr = inr;
       });
 
-      // Numera as faces: faces opostas somam (lados + 1), como num dado de verdade
       let next = 1;
       faces.forEach((f, i) => {
         if (f.value) return;
@@ -3165,7 +3060,6 @@
       const sceneH = Math.round(rows * slot + 44);
       scene.style.height = sceneH + 'px';
 
-      // O d4 visto de frente mostra só uma face, então ganha mais inclinação
       const tilt = sides === 4
         ? mat3mul(rotAxis([0, 1, 0], 0.7), rotAxis([1, 0, 0], -0.5))
         : mat3mul(rotAxis([0, 1, 0], 0.26), rotAxis([1, 0, 0], -0.2));
@@ -3253,11 +3147,9 @@
       document.getElementById('dice-modal').classList.remove('is-open');
     }
 
-    // ==========================================================================
-    // INICIALIZAÇÃO DA FICHA
-    // ==========================================================================
     window.addEventListener('DOMContentLoaded', () => {
       loadFromStorage();
+      inferDefenseOverrides();
       applyTheme(state.theme);
       renderSwatches();
       applyAccent(state.accent);
@@ -3269,7 +3161,7 @@
   </script>
 
   <script>
-    // Registra o service worker (só em http/https, então não faz nada ao abrir o arquivo direto do computador)
+
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('sw.js').catch((err) => console.error('Service worker:', err));
