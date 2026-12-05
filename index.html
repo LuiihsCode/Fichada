@@ -205,6 +205,9 @@
       gap: 10px;
       font-family: 'IBM Plex Mono', monospace;
       font-size: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 45;
     }
 
     .notice-bar.is-visible {
@@ -1018,6 +1021,97 @@
       min-height: 30px;
     }
 
+    .portrait-panel {
+      display: none;
+      position: fixed;
+      top: 70px;
+      bottom: 76px;
+      right: calc(50% + 564px);
+      width: min(340px, calc(50% - 580px));
+      z-index: 10;
+      flex-direction: column;
+    }
+
+    .portrait-panel .sec-bar {
+      margin-bottom: 0;
+    }
+
+    .portrait-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .portrait-stage,
+    .portrait-preview {
+      position: relative;
+      background-color: var(--bg-recessed);
+      overflow: hidden;
+    }
+
+    .portrait-stage {
+      flex: 1;
+      min-height: 0;
+    }
+
+    .portrait-preview {
+      height: 260px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border-line);
+    }
+
+    .portrait-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center bottom;
+    }
+
+    .portrait-empty {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0;
+      background: none;
+      border: none;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    button.portrait-empty {
+      cursor: pointer;
+    }
+
+    button.portrait-empty:hover {
+      color: var(--accent-primary);
+    }
+
+    .portrait-empty small {
+      font-weight: 400;
+      color: var(--text-faint);
+    }
+
+    .portrait-img[hidden],
+    .portrait-empty[hidden],
+    .portrait-actions [hidden] {
+      display: none !important;
+    }
+
+    @media (min-width: 1560px) {
+      .portrait-panel {
+        display: flex;
+      }
+    }
+
     @media (max-width: 960px) {
       .grid-id-top {
         grid-template-columns: 1fr 1fr;
@@ -1175,6 +1269,7 @@
       <button type="button" class="btn" onclick="window.print()">IMPRIMIR / PDF</button>
       <button type="button" class="btn" onclick="openRulesModal()">REGRAS</button>
       <button type="button" class="btn" onclick="openDiceModal()">DADOS</button>
+      <button type="button" class="btn" onclick="openPortraitModal()">RETRATO</button>
       <button type="button" class="btn" onclick="openColorModal()">COR</button>
       <button type="button" id="theme-toggle-btn" class="btn" onclick="toggleTheme()">MODO PAPEL</button>
       <button type="button" class="btn btn-critical" onclick="requestClearSheet()">LIMPAR FICHA</button>
@@ -1185,6 +1280,24 @@
     <span id="notice-text" class="notice-text"></span>
     <div id="notice-actions" class="notice-actions"></div>
   </div>
+
+  <aside id="portrait-panel" class="portrait-panel panel-frame no-print" aria-label="Retrato do personagem">
+    <div class="sec-bar">
+      <h2 class="sec-title">RETRATO</h2>
+      <div class="portrait-actions">
+        <button type="button" class="btn btn-sm" id="portrait-replace-btn" onclick="pickPortrait()" hidden>TROCAR</button>
+        <button type="button" class="btn btn-sm btn-critical" id="portrait-remove-btn" onclick="requestRemovePortrait()" hidden>REMOVER</button>
+      </div>
+    </div>
+    <div class="portrait-stage">
+      <img id="portrait-img" class="portrait-img" alt="Retrato do personagem" hidden />
+      <button type="button" id="portrait-empty" class="portrait-empty" onclick="pickPortrait()">
+        ENVIAR IMAGEM
+        <small>PNG, JPG ou WEBP</small>
+      </button>
+    </div>
+  </aside>
+  <input type="file" id="portrait-input" accept="image/*,.jpg,.jpeg,.jpe,.jfif,.png,.webp,.gif,.bmp,.avif" style="display: none;" onchange="handlePortraitFile(event)" />
 
   <main class="sheet-container">
 
@@ -1731,6 +1844,26 @@
           <div id="custom-dice-chips" class="dice-chips-row"></div>
           <div id="custom-dice-readout" class="dock-readout"></div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="portrait-modal" class="modal-backdrop no-print" onclick="if(event.target === this) closePortraitModal()">
+    <div class="modal-box" style="max-width: 420px;">
+      <div class="sec-bar">
+        <h3 class="sec-title">RETRATO DO PERSONAGEM</h3>
+        <button type="button" class="btn btn-sm" onclick="closePortraitModal()">FECHAR [ESC]</button>
+      </div>
+      <div class="panel-body">
+        <div class="portrait-preview">
+          <img id="portrait-modal-img" class="portrait-img" alt="Retrato do personagem" hidden />
+          <div id="portrait-modal-empty" class="portrait-empty">SEM IMAGEM</div>
+        </div>
+        <div class="color-custom">
+          <button type="button" class="btn btn-primary" onclick="pickPortrait()">ENVIAR IMAGEM</button>
+          <button type="button" class="btn btn-sm btn-critical portrait-remove-modal" onclick="requestRemovePortrait(); closePortraitModal()" hidden>REMOVER</button>
+        </div>
+        <div class="sec-meta" style="margin-top: 10px;">A imagem fica salva só neste navegador. Em telas largas ela aparece ao lado da ficha.</div>
       </div>
     </div>
   </div>
@@ -2631,6 +2764,8 @@
       if (!bar || !textEl || !actionsEl) return;
 
       clearTimeout(noticeTimer);
+      const toolbar = document.querySelector('.toolbar');
+      bar.style.top = (toolbar ? toolbar.offsetHeight : 0) + 'px';
       textEl.textContent = message;
       actionsEl.innerHTML = actionButtonsHtml;
       bar.classList.toggle('is-critical', isCritical);
@@ -2670,7 +2805,10 @@
       defenseManualOverride = { esquiva: false, bloqueio: false };
       try {
         localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(PORTRAIT_KEY);
       } catch (_) {}
+      portraitData = '';
+      renderPortrait();
 
       renderPowers();
       renderWeapons();
@@ -2749,6 +2887,7 @@
         closeRulesModal();
         closeColorModal();
         closeDiceModal();
+        closePortraitModal();
         hideNotice();
       }
     });
@@ -3147,12 +3286,185 @@
       document.getElementById('dice-modal').classList.remove('is-open');
     }
 
+    const PORTRAIT_KEY = STORAGE_KEY + '_retrato';
+    const PORTRAIT_MAX_SIDE = 1000;
+    const PORTRAIT_MAX_CHARS = 1200000;
+    const PORTRAIT_MAX_FILE_BYTES = 80 * 1024 * 1024;
+    let portraitData = '';
+
+    function loadPortrait() {
+      try {
+        portraitData = localStorage.getItem(PORTRAIT_KEY) || '';
+      } catch (err) {
+        portraitData = '';
+      }
+      renderPortrait();
+    }
+
+    function renderPortrait() {
+      const has = Boolean(portraitData);
+      ['portrait-img', 'portrait-modal-img'].forEach((id) => {
+        const img = document.getElementById(id);
+        if (!img) return;
+        if (has) {
+          img.src = portraitData;
+        } else {
+          img.removeAttribute('src');
+        }
+        img.hidden = !has;
+      });
+      const emptyPanel = document.getElementById('portrait-empty');
+      const emptyModal = document.getElementById('portrait-modal-empty');
+      if (emptyPanel) emptyPanel.hidden = has;
+      if (emptyModal) emptyModal.hidden = has;
+      ['portrait-replace-btn', 'portrait-remove-btn'].forEach((id) => {
+        const btn = document.getElementById(id);
+        if (btn) btn.hidden = !has;
+      });
+      document.querySelectorAll('.portrait-remove-modal').forEach((btn) => {
+        btn.hidden = !has;
+      });
+    }
+
+    function pickPortrait() {
+      document.getElementById('portrait-input').click();
+    }
+
+    function describePortraitFile(file) {
+      const mb = (file.size / 1048576).toFixed(1);
+      return `"${file.name}" (${file.type || 'TIPO DESCONHECIDO'}, ${mb} MB)`;
+    }
+
+    async function decodePortrait(file) {
+      if (window.createImageBitmap) {
+        try {
+          return await createImageBitmap(file);
+        } catch (_) {}
+        try {
+          return await createImageBitmap(file, { resizeWidth: 1600, resizeQuality: 'high' });
+        } catch (_) {}
+      }
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          resolve(img);
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          reject(new Error('decode'));
+        };
+        img.src = url;
+      });
+    }
+
+    function hasTransparency(ctx, w, h) {
+      const px = ctx.getImageData(0, 0, w, h).data;
+      for (let i = 3; i < px.length; i += 4) {
+        if (px[i] < 250) return true;
+      }
+      return false;
+    }
+
+    function encodePortrait(src) {
+      const srcW = src.naturalWidth || src.width;
+      const srcH = src.naturalHeight || src.height;
+      let side = PORTRAIT_MAX_SIDE;
+      let quality = 0.9;
+      let data = '';
+      for (let attempt = 0; attempt < 8; attempt++) {
+        const scale = Math.min(1, side / Math.max(srcW, srcH));
+        const w = Math.max(1, Math.round(srcW * scale));
+        const h = Math.max(1, Math.round(srcH * scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(src, 0, 0, w, h);
+        data = canvas.toDataURL('image/webp', quality);
+        if (data.indexOf('data:image/webp') !== 0) {
+          data = hasTransparency(ctx, w, h)
+            ? canvas.toDataURL('image/png')
+            : canvas.toDataURL('image/jpeg', quality);
+        }
+        if (data.length <= PORTRAIT_MAX_CHARS) return data;
+        quality = Math.max(0.6, quality - 0.1);
+        side = Math.round(side * 0.85);
+      }
+      return data;
+    }
+
+    async function handlePortraitFile(event) {
+      const file = event.target.files && event.target.files[0];
+      event.target.value = '';
+      if (!file) return;
+
+      if (file.size > PORTRAIT_MAX_FILE_BYTES) {
+        showNotice(`IMAGEM MUITO GRANDE: ${describePortraitFile(file)}. O LIMITE É 80 MB.`, true);
+        return;
+      }
+
+      let src;
+      try {
+        src = await decodePortrait(file);
+      } catch (err) {
+        showNotice(`NÃO FOI POSSÍVEL LER ${describePortraitFile(file)}. SALVE COMO JPG OU PNG E TENTE DE NOVO.`, true);
+        return;
+      }
+
+      try {
+        const data = encodePortrait(src);
+        if (src.close) src.close();
+        if (data.length > PORTRAIT_MAX_CHARS) {
+          showNotice('NÃO FOI POSSÍVEL REDUZIR A IMAGEM O SUFICIENTE. TENTE OUTRA.', true);
+          return;
+        }
+        localStorage.setItem(PORTRAIT_KEY, data);
+        portraitData = data;
+        renderPortrait();
+        showNotice('RETRATO ATUALIZADO.', false);
+      } catch (err) {
+        console.error('Erro ao salvar retrato:', err);
+        showNotice('NÃO FOI POSSÍVEL SALVAR A IMAGEM. O ESPAÇO DO NAVEGADOR PODE ESTAR CHEIO.', true);
+      }
+    }
+
+    function requestRemovePortrait() {
+      showNotice(
+        'REMOVER O RETRATO DESTE NAVEGADOR?',
+        true,
+        `
+          <button type="button" class="btn btn-sm btn-critical" onclick="removePortrait()">SIM, REMOVER</button>
+          <button type="button" class="btn btn-sm" onclick="hideNotice()">CANCELAR</button>
+        `
+      );
+    }
+
+    function removePortrait() {
+      try {
+        localStorage.removeItem(PORTRAIT_KEY);
+      } catch (_) {}
+      portraitData = '';
+      renderPortrait();
+      showNotice('RETRATO REMOVIDO.', false);
+    }
+
+    function openPortraitModal() {
+      document.getElementById('portrait-modal').classList.add('is-open');
+    }
+
+    function closePortraitModal() {
+      document.getElementById('portrait-modal').classList.remove('is-open');
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       loadFromStorage();
       inferDefenseOverrides();
       applyTheme(state.theme);
       renderSwatches();
       applyAccent(state.accent);
+      loadPortrait();
       renderPowers();
       renderWeapons();
       renderBonds();
